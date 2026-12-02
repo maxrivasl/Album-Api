@@ -4,32 +4,38 @@ import type { Foto } from './entities/foto.entity.js';
 import { QueryFotosDto } from './dto/query-fotos.dto.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
 import { UpdateFotoDto } from './dto/update-foto.dto.js';
+import { Public } from '../auth/decorators.js';
 
 
 @Controller('fotos') // ruta base: /fotos
 export class FotosController {
   constructor(private readonly fotosService: FotosService) {}
 
+  @Public()
   @Get()
   findAll(@Query() filtro: QueryFotosDto) {
     return this.fotosService.findAll(filtro);
   }
 
+  @Public()
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.fotosService.findOne(id);
   }
 
+  @Public()
   @Post() // 201 Created por defecto
   create(@Body() dto: CreateFotoDto) {
     return this.fotosService.create(dto);
   }
 
+  @Public()
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFotoDto) {
     return this.fotosService.update(id, dto);
   }
 
+  @Public()
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT) // 204: éxito sin cuerpo
   remove(@Param('id', ParseIntPipe) id: number) {

@@ -2,7 +2,9 @@ import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPip
 import { AlbumesService } from './albumes.service.js';
 import { CreateAlbumDto } from './dto/create-album.dto.js';
 import { UpdateAlbumDto } from './dto/update-album.dto.js';
+import { Public } from '../auth/decorators.js';
 
+@Public() 
 @Controller('albumes')
 export class AlbumesController {
     constructor(private readonly albumesService: AlbumesService) {}
