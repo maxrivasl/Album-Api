@@ -18,6 +18,12 @@ const albumes = await ds.getRepository(Album).save(
 const etiquetas = await ds.getRepository(Etiqueta).save(
     ['playa', 'ciudad', 'noche', 'cielo', 'montaña', 'río'].map((texto) => ({ texto })),
 );
+const admin = await ds.getRepository(Usuario).save({
+    nombre: 'Administrador',
+    email: 'admin@album.com',
+    password: await bcrypt.hash('Admin12345', 10),
+    rol: Rol.ADMIN,
+});
 const azar = <T>(lista: T[]) => lista[Math.floor(Math.random() * lista.length)];
 
 for ( let i = 1; i <= 20; i++) {
@@ -26,6 +32,7 @@ for ( let i = 1; i <= 20; i++) {
         calificacion: Math.round(Math.random() * 50) /10,
         ruta: `https://picsum.photos/id/${i * 10}/600/400`,
         album: azar(albumes),
+        autor: admin,
         etiquetas: [... new Set([azar(etiquetas), azar(etiquetas)])],
     });
 }

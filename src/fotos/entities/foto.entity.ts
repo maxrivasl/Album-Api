@@ -1,6 +1,7 @@
 import { Column, CreateDateColumn, Entity, JoinTable , ManyToMany , ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import { Album } from '../../albumes/entities/album.entity.js';
 import { Etiqueta } from './etiqueta.entity.js';
+import { Usuario } from '../../usuarios/entities/usuario.entity.js';
 
 @Entity('fotos')
 export class Foto {
@@ -34,6 +35,13 @@ export class Foto {
         nullable: true,
     })
     album: Album | null;
+
+    // N:1 Muchas fotos pertenecen a un usuario
+    @ManyToOne (() => Usuario, {
+        onDelete: 'SET NULL',
+        nullable: true,
+    })
+    autor: Usuario | null;
 
     // N:M Una foto tiene muchas etiquetas y viceversa
     @ManyToMany (() => Etiqueta, (etiqueta) => etiqueta.fotos)

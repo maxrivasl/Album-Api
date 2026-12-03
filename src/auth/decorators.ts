@@ -1,4 +1,4 @@
-import { SetMetadata } from '@nestjs/common';
+import { createParamDecorator, ExecutionContext, SetMetadata } from '@nestjs/common';
 import { Rol } from '../usuarios/entities/usuario.entity.js';
 
 export const IS_PUBLIC = 'isPublic';
@@ -9,3 +9,11 @@ export const Public = () => SetMetadata(IS_PUBLIC, true);
 
 // @Roles(Rol.ADMIN)  solo esos roles pueden entrar
 export const Roles = (...roles: Rol[]) => SetMetadata(ROLES, roles);
+
+// @UsuarioActual() obtiene el usuario autenticado
+export const UsuarioActual = createParamDecorator(
+    (data: unknown, context: ExecutionContext) => {
+        const request = context.switchToHttp().getRequest();
+        return request.usuario;
+    },
+);

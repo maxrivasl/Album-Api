@@ -96,3 +96,126 @@ GET {{api}}/albumes/4/fotos
 
 ### Comprobar que la foto conserva sus datos
 GET {{api}}/fotos/21
+
+### RETO SESION 6 (AUTORIZACIÓN)
+
+### Registrar Ana
+POST {{api}}/auth/registro
+Content-Type: application/json
+
+{
+    "nombre": "Ana",
+    "email": "ana@uees.edu.ec",
+    "password": "Secreta123"
+}
+
+
+### Registrar Carlos
+POST {{api}}/auth/registro
+Content-Type: application/json
+
+{
+    "nombre": "Carlos",
+    "email": "carlos@uees.edu.ec",
+    "password": "Secreta123"
+}
+
+
+### Login Ana
+# @name loginAna
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ana@uees.edu.ec",
+    "password": "Secreta123"
+}
+
+
+### Login Carlos
+# @name loginCarlos
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "carlos@uees.edu.ec",
+    "password": "Secreta123"
+}
+
+
+### Login administrador
+# @name loginAdmin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@album.com",
+    "password": "Admin12345"
+}
+
+
+### Crear foto con autor
+# @name crearFotoReto6
+POST {{api}}/fotos
+Authorization: Bearer {{loginAna.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+    "titulo": "Cerro Santa Ana",
+    "calificacion": 4.8,
+    "ruta": "https://picsum.photos/id/1/600/400",
+    "albumId": 2,
+    "etiquetas": ["ciudad", "faro"]
+}
+
+
+### Consultar foto con autor
+GET {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}
+
+
+### Editar foto como autora
+PATCH {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}
+Authorization: Bearer {{loginAna.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+    "calificacion": 4.5
+}
+
+
+### Editar foto como otro usuario (403)
+PATCH {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}
+Authorization: Bearer {{loginCarlos.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+    "calificacion": 2.5
+}
+
+
+### Editar foto como administrador
+PATCH {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.access_token}}
+Content-Type: application/json
+
+{
+    "calificacion": 5
+}
+
+
+### Editar foto sin token (401)
+PATCH {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}
+Content-Type: application/json
+
+{
+    "calificacion": 3
+}
+
+
+### Eliminar foto como autora (403)
+DELETE {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}
+Authorization: Bearer {{loginAna.response.body.$.access_token}}
+
+
+### Comprobar estado final de la foto
+GET {{api}}/fotos/{{crearFotoReto6.response.body.$.id}}

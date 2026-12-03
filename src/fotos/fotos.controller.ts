@@ -4,7 +4,7 @@ import type { Foto } from './entities/foto.entity.js';
 import { QueryFotosDto } from './dto/query-fotos.dto.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
 import { UpdateFotoDto } from './dto/update-foto.dto.js';
-import { Public, Roles } from '../auth/decorators.js';
+import { Public, Roles, UsuarioActual } from '../auth/decorators.js';
 import { Rol } from '../usuarios/entities/usuario.entity.js';
 
 @Controller('fotos') // ruta base: /fotos
@@ -24,13 +24,13 @@ export class FotosController {
   }
 
   @Post() // 201 Created por defecto         // requiere sesión
-  create(@Body() dto: CreateFotoDto) {
-    return this.fotosService.create(dto);
+  create(@Body() dto: CreateFotoDto, @UsuarioActual() usuario: { sub: number }) {
+    return this.fotosService.create(dto, usuario.sub);
   }
 
   @Patch(':id')                              // requiere sesión
-  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFotoDto) {
-    return this.fotosService.update(id, dto);
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFotoDto, @UsuarioActual() usuario: { sub: number; rol: Rol }) {
+    return this.fotosService.update(id, dto, usuario);
   }
 
   @Roles(Rol.ADMIN) // solo administradores
