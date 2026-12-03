@@ -1,6 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
+import { RegistroDto } from './dto/registro.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 import bcrypt from 'bcryptjs';
 
 @Injectable()
@@ -23,6 +25,4 @@ export class AuthService {
         const payload = { sub: usuario.id, email: usuario.email, rol: usuario.rol };
         return { access_token: await this.jwtService.signAsync(payload) };
     }
-
-
 }

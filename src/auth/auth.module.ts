@@ -5,8 +5,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { AuthGuard } from './auth.guard.js';
-import { config } from 'process';
-import { RolesGuard } from './roles.guards.js';
+import { RolesGuard } from './roles.guard.js';
 import { UsuariosModule } from '../usuarios/usuarios.module.js';
 
 @Module({
