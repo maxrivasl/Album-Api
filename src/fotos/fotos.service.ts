@@ -29,7 +29,7 @@ export class FotosService {
         ...(etiqueta && { etiquetas: { texto: etiqueta } }),
       },
       relations: { album: true, etiquetas: true,  autor: true },
-      select: { autor: { id: true, nombre: true } },
+      select: { id: true, titulo: true, descripcion: true, calificacion: true, ruta: true, autor: { id: true, nombre: true },},
       order: orden === 'asc' ? { calificacion: 'ASC', id: 'ASC' }
         : orden === 'desc' ? { calificacion: 'DESC', id: 'ASC' }
         : { id: 'ASC' },

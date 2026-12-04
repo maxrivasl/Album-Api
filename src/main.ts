@@ -2,10 +2,18 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { TypeOrmExceptionFilter } from './common/typeorm-exception.filter.js';
+import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api');
+
+  // Seguridad
+  app.use(helmet()); // cabeceras HTTP seguras
+  app.enableCors({
+    origin: process.env.CORS_ORIGIN?.split(',') ?? 'http://localhost:4200',
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,               // elimina campos que no están en el DTO
