@@ -6,7 +6,9 @@ import { CreateFotoDto } from './dto/create-foto.dto.js';
 import { UpdateFotoDto } from './dto/update-foto.dto.js';
 import { Public, Roles, UsuarioActual } from '../auth/decorators.js';
 import { Rol } from '../usuarios/entities/usuario.entity.js';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiTags('fotos')
 @Controller('fotos') // ruta base: /fotos
 export class FotosController {
   constructor(private readonly fotosService: FotosService) {}
@@ -23,16 +25,19 @@ export class FotosController {
     return this.fotosService.findOne(id);
   }
 
+  @ApiBearerAuth()
   @Post() // 201 Created por defecto         // requiere sesión
   create(@Body() dto: CreateFotoDto, @UsuarioActual() usuario: { sub: number }) {
     return this.fotosService.create(dto, usuario.sub);
   }
 
+  @ApiBearerAuth()
   @Patch(':id')                              // requiere sesión
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateFotoDto, @UsuarioActual() usuario: { sub: number; rol: Rol }) {
     return this.fotosService.update(id, dto, usuario);
   }
 
+  @ApiBearerAuth()
   @Roles(Rol.ADMIN) // solo administradores
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT) // 204: éxito sin cuerpo

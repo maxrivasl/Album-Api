@@ -37,11 +37,4 @@ for ( let i = 1; i <= 20; i++) {
     });
 }
 
-await ds.getRepository(Usuario).save({
-    nombre: 'Administrador',
-    email: 'admin@album.com',
-    password: await bcrypt.hash('Admin12345', 10),
-    rol: Rol.ADMIN,
-});
-
 await app.close();
